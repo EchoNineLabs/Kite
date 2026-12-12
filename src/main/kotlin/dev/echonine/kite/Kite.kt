@@ -4,8 +4,9 @@ import dev.echonine.kite.commands.KiteCommands
 import dev.echonine.kite.scripting.ScriptManager
 import dev.echonine.kite.scripting.cache.ImportsCache
 import dev.echonine.kite.util.checkForUpdates
+import dev.faststats.FastStatsContext
 import dev.faststats.Metrics
-import dev.faststats.bukkit.BukkitContext
+import dev.faststats.bukkit.FastStatsBukkit
 import kotlinx.coroutines.runBlocking
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
@@ -18,7 +19,7 @@ import java.util.concurrent.TimeUnit
 class Kite : JavaPlugin(), Listener {
 
     internal lateinit var scriptManager: ScriptManager
-    internal lateinit var fastStats: BukkitContext
+    internal lateinit var fastStats: FastStatsContext
 
     companion object {
         var INSTANCE: Kite? = null
@@ -39,9 +40,9 @@ class Kite : JavaPlugin(), Listener {
         // Registering event listener(s).
         this.server.pluginManager.registerEvents(this, this)
         // Enabling FastStats instance.
-        fastStats = BukkitContext.Factory(this, "07d3945a3186e2496be316aaf948c24b")
+        fastStats = FastStatsBukkit.builder(this).token("07d3945a3186e2496be316aaf948c24b")
             .metrics(Metrics.Factory::create)
-            .create()
+            .build()
         fastStats.ready()
     }
 

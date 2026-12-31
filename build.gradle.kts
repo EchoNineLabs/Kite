@@ -23,11 +23,11 @@ plugins {
 private val NAME = "Kite"
 private val DESCRIPTION = "A lightweight Kotlin scripting plugin"
 private val SUPPORTED_VERSIONS = listOf(
-    "1.21.1", "1.21.2", "1.21.3", "1.21.4", "1.21.5", "1.21.6", "1.21.7", "1.21.8", "1.21.9", "1.21.10", "1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3", "26.4"
+    "1.21.1", "1.21.2", "1.21.3", "1.21.4", "1.21.5", "1.21.6", "1.21.7", "1.21.8", "1.21.9", "1.21.10", "1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3", "26.4", "26.4.1"
 )
 
 group = "dev.echonine.kite"
-version = "1.7.2"
+version = "1.7.3"
 
 if (System.getenv("CI") != "true") {
     val commitHash = ProcessBuilder(listOf("git", "rev-parse", "--short", "--verify", "HEAD"))
@@ -94,7 +94,7 @@ runPaper.folia.registerTask()
 tasks {
     // Shared configuration for runServer and runFolia tasks.
     withType(RunServer::class) {
-        minecraftVersion("26.4")
+        minecraftVersion("26.4.1")
         downloadPlugins {
             // https://modrinth.com/plugin/viaversion/versions
             modrinth("viaversion", "5.13.0")
